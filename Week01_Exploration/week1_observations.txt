@@ -1,0 +1,16 @@
+# Week 1 — Superstore Dataset Initial Exploration
+
+1. The dataset has 21 columns and 9,994 rows (≈210,000 total cells).  
+2. Four numerical columns show data quality issues: Profit, Sales, Quantity, and Discount.  
+3. About 3,410 rows (≈34%) contain at least one problematic value (either outlier or negative).  
+4. The Profit column contains 1,871 negative values and 1,881 outliers. These might represent true losses or data entry inconsistencies.  
+5. The Sales column shows 1,167 outliers, with sales ranging from 0.44 to 22,638.48 USD — a very wide distribution suggesting the need for normalization or segmentation.  
+6. The Discount column has 4,798 zero values (about half of the dataset) and 856 outliers, indicating that zero discounts are common but some extreme discounts (0.7–0.8) should be verified.  
+7. The Quantity column has 170 outliers, with order sizes up to 14 units, meaning some bulk orders might skew averages.  
+8. Overall, 10,808 issues were identified (outliers + negative + zeros), accounting for roughly 5% of all data points.  
+9. Profit’s mean is positive (28.66 USD), but its min and max (-6,599.98 to +8,399.98) show high volatility between losses and gains.  
+10. Recommendation highlights:  
+    - Review negative profits before cleaning (could be real discounts or losses).  
+    - Check very high Sales/Profit outliers before removal — they might represent valid large deals.  
+    - Zero discounts are likely valid and should stay.  
+    - Perform outlier analysis on both Profit and Sales before modeling.  
